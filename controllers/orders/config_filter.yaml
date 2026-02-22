@@ -1,0 +1,28 @@
+scopes:
+    is_paid:
+        label: "initbiz.cumulussubscriptions::lang.order_list.is_paid_filter"
+        type: switch
+        scope: applyIsPaidFilter
+        default: 0
+
+    clusters:
+        label: "initbiz.cumulussubscriptions::lang.order_list.clusters_filter"
+        scope: applyClusterFilter
+        modelClass: Initbiz\CumulusCore\Models\Cluster
+        nameFrom: name
+
+    types:
+        label: "initbiz.cumulussubscriptions::lang.order_list.types_filter"
+        scope: applyTypesFilter
+        modelClass: Initbiz\CumulusSubscriptions\Models\Order
+        options: getAllTypesOptions
+
+    created_at:
+        label: "initbiz.cumulussubscriptions::lang.order_list.created_at_filter"
+        type: daterange
+        conditions: created_at >= ':after' AND created_at <= ':before'
+
+    paid_at:
+        label: "initbiz.cumulussubscriptions::lang.order_list.paid_at_filter"
+        type: daterange
+        conditions: paid_at >= ':after' AND paid_at <= ':before'

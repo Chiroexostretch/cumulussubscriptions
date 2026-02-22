@@ -1,0 +1,69 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+    cluster:
+        label: "initbiz.cumulussubscriptions::lang.order_form.cluster"
+        comment: "initbiz.cumulussubscriptions::lang.order_form.cluster_comment"
+        type: relation
+        emptyOption: 'initbiz.cumulussubscriptions::lang.order_form.cluster_empty'
+        span: left
+        required: true
+        cssClass: cluster-id price-field
+
+    type:
+        label: "initbiz.cumulussubscriptions::lang.order_form.type"
+        comment: "initbiz.cumulussubscriptions::lang.order_form.type_comment"
+        span: right
+        required: true
+        type: dropdown
+        emptyOption: 'initbiz.cumulussubscriptions::lang.order_form.type_empty'
+        dependsOn: [cluster]
+        cssClass: operation-type price-field
+
+    plan_id:
+        label: "initbiz.cumulussubscriptions::lang.order_form.plan"
+        comment: "initbiz.cumulussubscriptions::lang.order_form.plan_comment"
+        type: dropdown
+        span: left
+        dependsOn: [type, cluster]
+        emptyOption: 'initbiz.cumulussubscriptions::lang.order_form.plan_empty'
+        required: true
+        cssClass: plan-id price-field
+
+    price:
+        label: "initbiz.cumulussubscriptions::lang.order_form.price"
+        comment: "initbiz.cumulussubscriptions::lang.order_form.price_comment"
+        type: money
+        span: auto
+        dependsOn: [plan_id, type, cluster]
+        required: true
+
+tabs:
+    fields:
+        _invoice_iframe:
+            label: ''
+            tab: 'initbiz.cumulussubscriptions::lang.order_form.invoice'
+            type: partial
+            context: update
+
+        comment:
+            label: ''
+            tab: 'initbiz.cumulussubscriptions::lang.order_form.comment'
+            type: richeditor
+            size: small
+
+secondaryTabs:
+    fields:
+        mark_paid_apply:
+            type: partial
+            context: [update, preview]
+
+        id:
+            label: ID
+            disabled: true
+            context: [update, preview]
+
+        _summary:
+            type: partial

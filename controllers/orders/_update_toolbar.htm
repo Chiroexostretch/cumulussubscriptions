@@ -1,0 +1,16 @@
+<a
+    href="<?= Backend::url('responsiv/pay/invoices/preview/'.$invoice->id) ?>"
+    class="btn btn-primary oc-icon-file-text-o">
+    Invoice details
+</a>
+<a
+    href="javascript:;"
+    onclick="$('#<?= $this->getId('invoiceIframe') ?>').trigger('print.invoice')"
+    class="btn btn-default oc-icon-print">
+    Print invoice
+</a>
+<a
+    href="<?= Backend::url('responsiv/pay/invoices/update/'.$invoice->id) ?>"
+    class="btn btn-warning oc-icon-pencil">
+    Update invoice
+</a>

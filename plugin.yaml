@@ -1,0 +1,13 @@
+plugin:
+    name: 'initbiz.cumulussubscriptions::lang.plugin.name'
+    description: 'initbiz.cumulussubscriptions::lang.plugin.description'
+    author: Initbiz
+    icon: oc-icon-clock-o
+
+permissions:
+    initbiz.cumulussubscriptions.access_subscriptions:
+        tab: 'initbiz.cumuluscore::lang.permissions.cumulus_tab'
+        label: 'initbiz.cumulussubscriptions::lang.permissions.access_subscriptions'
+    initbiz.cumulussubscriptions.access_orders:
+        tab: 'initbiz.cumuluscore::lang.permissions.cumulus_tab'
+        label: 'initbiz.cumulussubscriptions::lang.permissions.access_orders'

@@ -1,0 +1,22 @@
+scopes:
+    active:
+        label: "initbiz.cumulussubscriptions::lang.subscription_list_filter.is_active"
+        type: switch
+        default: 0
+        conditions:
+            - is_active <> true
+            - is_active = true
+    plan:
+        label: "initbiz.cumulussubscriptions::lang.subscription_list_filter.plans"
+        scope: applyPlanFilter
+        modelClass: Initbiz\CumulusCore\Models\Plan
+        nameFrom: name
+    ending_date:
+        label: "initbiz.cumulussubscriptions::lang.subscription_list_filter.ends_at_daterange"
+        type: daterange
+        conditions: ends_at >= ':after' AND ends_at <= ':before'
+    plan_after_expiry:
+        label: "initbiz.cumulussubscriptions::lang.subscription_list_filter.plans_after_expiry"
+        scope: applyPlanAfterExpiryFilter
+        modelClass: Initbiz\CumulusCore\Models\Plan
+        nameFrom: name

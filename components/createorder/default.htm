@@ -1,0 +1,25 @@
+{% if canEnterFeature('initbiz.cumulussubscriptions.manage_subscription') %}
+<div>
+    <h4>
+        {{ 'initbiz.cumulussubscriptions::lang.create_order_component.confirm_order' |trans }}
+    </h4>
+    <hr>
+    <div class="flex items-center justify-between border border-gray-200 p-3 drop-shadow-md">
+        <p>
+            {{ __SELF__.order.description }}
+        </p>
+
+        <p class="font-semibold">
+            {{ __SELF__.order.price_formatted }}
+        </p>
+
+        {{ form_ajax('onCreateOrderAndPay', { data: __SELF__.queryParams|json_encode() }) }}
+        <div class="buttons">
+            <button type="submit" class="btn btn-primary">
+                {{ 'initbiz.cumulussubscriptions::lang.create_order_component.button_confirm_order' |trans }}
+            </button>
+        </div>
+        {{ form_close() }}
+    </div>
+</div>
+{% endif %}

@@ -1,0 +1,21 @@
+<div data-control="toolbar">
+    <?php if ($model->canMarkAsPaid() && $model->canApply()): ?>
+        <button
+            type="button"
+            data-request="onMarkAsPaidAndApply"
+            data-request-data="orderId: '<?= $model->id ?>'"
+            data-request-confirm="<?= e(trans('initbiz.cumulussubscriptions::lang.order_form.mark_as_paid_apply_confirm')) ?>"
+            data-load-indicator="<?= e(trans('initbiz.cumulussubscriptions::lang.order_form.mark_as_paid_apply_loading')) ?>"
+            class="btn btn-primary oc-icon-line-chart"
+            style="width: 100%; text-align: center;">
+            <?= e(trans('initbiz.cumulussubscriptions::lang.order_form.mark_as_paid_apply_button')) ?>
+        </button>
+    <?php endif ?>
+    <?php if (!empty($model->is_paid)): ?>
+        <div>
+            <p>
+                <?= e(trans('initbiz.cumulussubscriptions::lang.order_form.paid_at')) ?> <?= $model->paid_at ?>
+            </p>
+        </div>
+    <?php endif ?>
+</div>

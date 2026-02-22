@@ -1,0 +1,49 @@
+{% if canEnterFeature('initbiz.cumulussubscriptions.manage_subscription') %}
+    <div id="manage-subscription" class="space-y-3">
+        <h4>
+            {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.manage_subscription' |trans }}
+        </h4>
+        <div class="flex items-center justify-between p-3 border border-gray-200 drop-shadow-md bg-gray-100">
+            <p>
+                {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.current_plan' |trans }}: <span class="font-semibold">{{ __SELF__.plan.name }}</span>
+            </p>
+            <p>
+                {% if __SELF__.subscription.ends_at %}
+                    {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.ends_in' |trans }}
+                    {{ __SELF__.subscription.tillEnd() }}
+                    {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.days' |trans }}
+                {% else %}
+                    {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.not_expiring' |trans }}
+                {% endif %}
+            </p>
+        </div>
+        <div class="form-bordered">
+            <div class="input-group lg:col-span-2">
+                <select
+                    class="input-field"
+                    name="order_type"
+                    class="form-control"
+                    data-request="onRefreshForm"
+                    data-stripe-load-indicator
+                >
+                    {% if __SELF__.orderTypes.count > 1 %}
+                    <option value="">
+                        {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.select_order_type_empty'|trans }}
+                    </option>
+                    {% endif %}
+                    {% for code,type in __SELF__.orderTypes %}
+                    <option value="{{ code }}">{{ type.getLabel()|trans }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+
+        {{ form_ajax('onRedirectToCreateOrder', {'id': __SELF__ ~ '-prepare-order-form'}) }}
+            {% for type in __SELF__.orderTypes|slice(0,1) %}
+            {{ __SELF__.renderForm(type)|raw }}
+            {% endfor %}
+        {{ form_close() }}
+    </div>
+{% endif %}
+

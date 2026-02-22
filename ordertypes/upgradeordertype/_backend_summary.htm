@@ -1,0 +1,37 @@
+<?php if ($plan): ?>
+<h3> <?= e(trans('initbiz.cumulussubscriptions::lang.order_summary.summary_heading')) ?> </h3>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <tbody>
+            <tr>
+                <td> <?= e(trans('initbiz.cumulussubscriptions::lang.order_summary.operation_type')) ?> </td>
+                <td>
+                    <?= e(trans('initbiz.cumulussubscriptions::lang.order_summary.operation_type_upgrade')) ?>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <?= e(trans('initbiz.cumulussubscriptions::lang.order_summary.from')) ?> <?= $clusterWithPlan->plan->name ?>
+                    <?= e(trans('initbiz.cumulussubscriptions::lang.order_summary.to')) ?> <?= $plan->name ?>
+                </td>
+            </tr>
+            <tr>
+                <td> <?= e(trans('initbiz.cumulussubscriptions::lang.order_summary.order_for_days')) ?> </td>
+                <td>
+                    <?php if (!empty($subscription->tillEnd() && !$clusterWithPlan->plan->is_trial)): ?>
+                        <?= $subscription->tillEnd() ?>
+                    <?php elseif (!empty($plan->periodInDays())): ?>
+                        <?= $plan->periodInDays() ?>
+                    <?php endif; ?>
+                    <?= e(trans('initbiz.cumulussubscriptions::lang.order_summary.days')) ?>
+                </td>
+            </tr>
+            <tr>
+                <td> <?= e(trans('initbiz.cumulussubscriptions::lang.order_summary.calculated_price')) ?> </td>
+                <td> <?= \Initbiz\Money\Classes\Helpers::formatMoneyBoth($order->price) ?> </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<?php endif; ?>

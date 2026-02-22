@@ -1,0 +1,36 @@
+{% set plan = orderType.getPlan() %}
+{% set price = orderType.calculatePrice() %}
+
+<div>
+
+    <input type="hidden" name="order_type" value="{{ orderType.getCode() }}">
+    <h5>
+        {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.prolong_subscription' |trans }}
+    </h5>
+
+    <div class="content-box">
+        <div class="prolong-info">
+            <p>
+                {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.prolong_subscription_for' | trans }}:
+                <span class="period">
+                    {{ plan.expiring_count }}
+                    {% if plan.expiring_count == 1 %}
+                        {{ ('initbiz.cumulussubscriptions::lang.periods.single_' ~ plan.expiring_period) | trans }}
+                    {% else %}
+                        {{ ('initbiz.cumulussubscriptions::lang.periods.' ~ plan.expiring_period) | trans }}
+                    {% endif %}
+                </span>
+            </p>
+        </div>
+        <div class="price-summary">
+            <p>
+                {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.result_prolong_price' | trans }}
+                {{ price|money }} + tax
+            </p>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.prolong_subscription_button' |trans }}
+        </button>
+    </div>
+</div>

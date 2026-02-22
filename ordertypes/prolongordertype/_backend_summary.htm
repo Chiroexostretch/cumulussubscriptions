@@ -1,0 +1,19 @@
+<h3> <?= e(trans('initbiz.cumulussubscriptions::lang.order_summary.summary_heading')) ?> </h3>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <tbody>
+            <tr>
+                <td> <?= e(trans('initbiz.cumulussubscriptions::lang.order_summary.operation_type')) ?> </td>
+                <td>
+                    <?= e(trans('initbiz.cumulussubscriptions::lang.order_summary.operation_type_prolong')) ?>
+                </td>
+            </tr>
+            <tr>
+                <td> <?= e(trans('initbiz.cumulussubscriptions::lang.order_summary.calculated_price')) ?> </td>
+                <td> <?= \Initbiz\Money\Classes\Helpers::formatMoneyBoth($order->price) ?> </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+

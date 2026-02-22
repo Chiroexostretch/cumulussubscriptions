@@ -1,0 +1,69 @@
+{% if invoice %}
+
+    <div class="flex flex-col space-y-4 mt-6">
+        <!-- Invoice header -->
+        <div class="payment-invoice-header">
+            <div class="grid grid-cols-2">
+                <div class="">
+                    <h4>Bill to</h4>
+                    <p>
+                        {% if invoice.company %}<strong>{{ invoice.company }}</strong>{% endif %}<br />
+                        Attention: {{ invoice.first_name }} {{ invoice.last_name }}<br />
+                        {% if invoice.street_addr %}{{ invoice.street_addr }}<br />{% endif %}
+                        {% if invoice.city or invoice.zip %}{{ invoice.city }} {{ invoice.zip }}<br />{% endif %}
+                        {% if invoice.state %}{{ invoice.state.name }}, {% endif %}
+                        {% if invoice.country %}{{ invoice.country.name }}{% endif %}
+                        {% if invoice.phone %}<br />{{ invoice.phone }}{% endif %}
+                    </p>
+                </div>
+                <div class="text-right flex flex-col justify-center items-end">
+                    <h2 class="">Invoice {{ invoice.getUniqueId }}</h2>
+                    <p class="text-gray-500">Date: {{ invoice.sent_at ? invoice.sent_at.toFormattedDateString }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Invoice table -->
+        <div id="partialPaymentInvoice" class="payment-invoice border-secondary border bg-light-blue drop-shadow-md">
+            {% partial '@invoice_table' %}
+        </div>
+
+        <!-- Status -->
+        <div class="text-right">
+            {% if invoice.payment_method %}
+                {% if invoice.isPaid %}
+                    <h4>This invoice has been paid!</h4>
+                    <p>Thank you for your business.</p>
+                {% else %}
+                    <h4>This invoice has not been paid</h4>
+                    <a class="btn btn-primary" href="{{ __SELF__.getPayPageUrl(invoice) }}">
+                        Pay this Invoice
+                    </a>
+                {% endif %}
+            {% else %}
+                <p>Sorry there are no payment gateways available to use!</p>
+            {% endif %}
+        </div>
+    </div>
+    {% if invoice.template %}
+        <!-- Invoice printer -->
+        <script type="text/template" id="invoiceTemplateContents">
+            {{ invoice.template.renderInvoice(invoice)|raw }}
+        </script>
+        <script>
+            function printInvoice() {
+               var printWindow = window.open('','','left=0,top=0,width=950,height=500,toolbar=0,scrollbars=0,status=0')
+               printWindow.document.write($('#invoiceTemplateContents').html())
+               printWindow.document.close()
+               printWindow.focus()
+               printWindow.print()
+               printWindow.close()
+            }
+        </script>
+    {% endif %}
+
+{% else %}
+
+    <p>Sorry, that invoice could not be found</p>
+
+{% endif %}

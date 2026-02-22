@@ -1,0 +1,77 @@
+{% set currentPlan = orderType.getClusterWithPlan().plan %}
+{% set subscription = orderType.getSubscription() %}
+{% set price = orderType.calculatePrice() %}
+
+<input type="hidden" name="order_type" value="{{ orderType.getCode() }}">
+
+<h5>
+    {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.upgrade_plan' |trans }}
+</h5>
+
+<div class="content-box form-bordered items-end">
+    <div class="input-group upgrade-plan w-full">
+        <label for="upgrade-plan-select">
+            {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.select_upgrade_plan' |trans }}
+        </label>
+        <select
+            id="upgrade-plan-select"
+            name="new_plan"
+            class="input-field"
+            data-request="onRefreshForm"
+            data-stripe-load-indicator
+            required
+            >
+            <option value="">
+                {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.select_upgrade_plan_empty' |trans }}
+            </option>
+            {% for upgradePlan in currentPlan.plansToUpgrade() %}
+            <option value="{{ upgradePlan.slug }}" {{ (upgradePlan.slug == newPlan.slug)?'selected':'' }}>{{ upgradePlan.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.upgrade_plan_button' |trans }}
+    </button>
+</div>
+
+{% if newPlan %}
+<div id="upgrade-plan-price">
+        <div class="upgrade">
+            <div class="upgrade-current">
+                <h3>
+                    {{ currentPlan.name }}
+                </h3>
+                <p>
+                    {{ currentPlan.price|money }}
+                </p>
+            </div>
+            <div class="text-secondary flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </div>
+            <div class="upgrade-new">
+                <h3>
+                    {{ newPlan.name }}
+                </h3>
+                <p>
+                    {{ newPlan.price|money }}
+                </p>
+            </div>
+        </div>
+        <div class="price-summary mt-4">
+            <p>
+                {% if currentPlan.is_expiring and not currentPlan.is_trial %}
+                    {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.result_upgrade_price_for' | trans }}
+                    {{ subscription.tillEnd() }}
+                    {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.days' | trans }}
+                    {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.is' | trans }}
+                {% else %}
+                    {{ 'initbiz.cumulussubscriptions::lang.subscription_manage_component.result_upgrade_price' | trans }}
+                {% endif %}
+                {{ price|money }} + tax
+            </p>
+        </div>
+    </div>
+{% endif %}

@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: initbiz.cumulussubscriptions::lang.order_form.order
+
+# Model Form Field configuration
+form: $/initbiz/cumulussubscriptions/models/order/fields.yaml
+
+# Model Class name
+modelClass: Initbiz\CumulusSubscriptions\Models\Order
+
+# Default redirect location
+defaultRedirect: initbiz/cumulussubscriptions/orders
+
+# Create page
+create:
+    title: Create Order
+    redirect: initbiz/cumulussubscriptions/orders/update/:id
+    redirectClose: initbiz/cumulussubscriptions/orders
+
+# Update page
+update:
+    title: Edit Order
+    redirect: initbiz/cumulussubscriptions/orders
+    redirectClose: initbiz/cumulussubscriptions/orders
+
+# Preview page
+preview:
+    title: Preview Order

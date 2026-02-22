@@ -1,0 +1,15 @@
+<?php if ($record->is_active): ?>
+    <?php if ($record->endsIn(10)): ?>
+        <span style="color: orange" title="<?= e(trans('initbiz.cumulussubscriptions::lang.subscription_list.status_ending')) ?>">
+            <i class="icon-exclamation"></i>
+        </span>
+    <?php else: ?>
+        <span style="color: green" title="<?= e(trans('initbiz.cumulussubscriptions::lang.subscription_list.status_active')) ?>">
+            <i class="icon-check"></i>
+        </span>
+    <?php endif ?>
+<?php else: ?>
+    <span style="color: red" title="<?= e(trans('initbiz.cumulussubscriptions::lang.subscription_list.status_not_active')) ?>">
+        <i class="icon-times"></i>
+    </span>
+<?php endif ?>

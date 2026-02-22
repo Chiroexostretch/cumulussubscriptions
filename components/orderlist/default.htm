@@ -1,0 +1,46 @@
+<h4>
+    {{ 'initbiz.cumulussubscriptions::lang.order_list_component.order_list'|trans }}
+</h4>
+
+<div class="table">
+    <div class="table-header">
+        <div class="table-heading">
+            {{ 'initbiz.cumulussubscriptions::lang.order_list_component.id_column'|trans }}
+        </div>
+        <div class="table-heading">
+            {{ 'initbiz.cumulussubscriptions::lang.order_list_component.price_column'|trans }}
+        </div>
+        <div class="table-heading">
+            {{ 'initbiz.cumulussubscriptions::lang.order_list_component.date_column'|trans }}
+        </div>
+        <div class="table-heading">
+            {{ 'initbiz.cumulussubscriptions::lang.order_list_component.invoice_column'|trans }}
+        </div>
+    </div>
+    <div class="table-body">
+        {% for order in __SELF__.orders %}
+            {% set invoice = order.invoice %}
+            <div class="table-row">
+                <p class="order-id">
+                    {{ order.id}}
+                </p>
+                <p class="order-price">
+                    {{ order.price|money }}
+                </p>
+                <p class="order-created">
+                    {{ order.created_at|date('d.m.Y') }}
+                </p>
+                <div class="order-invoice">
+                    <a href="{{ __SELF__.getInvoicePageUrl(invoice) }}">
+                        {{ 'initbiz.cumulussubscriptions::lang.order_list_component.invoice_label'|trans }}
+                    </a>
+                    {% if not order.is_paid %}
+                    <a href="{{ __SELF__.getPayPageUrl(invoice) }}">
+                        {{ 'initbiz.cumulussubscriptions::lang.order_list_component.pay_label'|trans }}
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>

@@ -1,0 +1,11 @@
+<p class="mt-4">
+    <strong>
+        {% if __SELF__.operationType == 'prolong' %}
+            {{ 'initbiz.cumulussubscriptions::lang.create_order_component.current_subscription_ends_in'
+                | trans({'plan': __SELF__.plan.name, 'days': __SELF__.subscription.tillEnd() }) }}
+        {% elseif __SELF__.operationType == 'upgrade' %}
+            {{ 'initbiz.cumulussubscriptions::lang.create_order_component.current_subscription'
+                | trans({'plan': __SELF__.plan.name}) }}
+        {% endif %}
+    </strong>
+</p>

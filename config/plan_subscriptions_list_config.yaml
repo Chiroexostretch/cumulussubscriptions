@@ -1,0 +1,15 @@
+# ===================================
+#  Extended Plan Columns Definitions
+# ===================================
+
+expiring_count_period:
+    label: "initbiz.cumulussubscriptions::lang.plan_subscription.is_expiring_column"
+    sortable: false
+plan_after_expiry_name:
+    label: "initbiz.cumulussubscriptions::lang.plan_subscription.plan_after_expiry_column"
+    relation: plan_after_expiry
+    select: name
+price:
+    label: "initbiz.cumulussubscriptions::lang.plan_subscription.price"
+    type: money
+    sortable: false

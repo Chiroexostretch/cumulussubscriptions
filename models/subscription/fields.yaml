@@ -1,0 +1,64 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+    is_active:
+        label: "initbiz.cumulussubscriptions::lang.subscription_form.is_active"
+        type: switch
+        default: true
+
+    cluster_id:
+        label: "initbiz.cumulussubscriptions::lang.subscription_form.cluster"
+        commentAbove: "initbiz.cumulussubscriptions::lang.subscription_form.cluster_comment"
+        type: dropdown
+        span: left
+
+    plan:
+        label: "initbiz.cumulussubscriptions::lang.subscription_form.plan"
+        commentAbove: "initbiz.cumulussubscriptions::lang.subscription_form.plan_comment"
+        placeholder: "initbiz.cumulussubscriptions::lang.subscription_form.plan_placeholder"
+        type: relation
+        span: left
+
+    starts_at:
+        label: "initbiz.cumulussubscriptions::lang.subscription_form.starts_at"
+        commentAbove: "initbiz.cumulussubscriptions::lang.subscription_form.starts_at_comment"
+        type: datepicker
+        mode: date
+        default: now
+        span: right
+
+    is_expiring:
+        label: "initbiz.cumulussubscriptions::lang.plan_subscription.is_expiring"
+        tab: "initbiz.cumulussubscriptions::lang.plan_subscription.tab_label"
+        type: switch
+        dependsOn: plan
+
+    ends_at:
+        label: "initbiz.cumulussubscriptions::lang.subscription_form.ends_at"
+        commentAbove: "initbiz.cumulussubscriptions::lang.subscription_form.ends_at_comment"
+        type: datepicker
+        mode: date
+        span: right
+        dependsOn: [plan]
+        trigger:
+            action: disable
+            field: is_expiring
+            condition: unchecked
+
+    plan_after_expiry:
+        label: "initbiz.cumulussubscriptions::lang.subscription_form.plan_after_expiry"
+        commentAbove: "initbiz.cumulussubscriptions::lang.subscription_form.plan_after_expiry_comment"
+        placeholder: "initbiz.cumulussubscriptions::lang.subscription_form.plan_after_expiry_placeholder"
+        type: relation
+        span: left
+        dependsOn: [plan]
+        trigger:
+            action: disable
+            field: is_expiring
+            condition: unchecked
+
+    comment:
+        label: "initbiz.cumulussubscriptions::lang.subscription_form.comment"
+        type: textarea

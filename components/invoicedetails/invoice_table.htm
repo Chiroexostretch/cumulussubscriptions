@@ -1,0 +1,68 @@
+<div class="table invoice">
+    <div class="table-header">
+        <div class="table-heading lg:col-span-2">
+            Item
+        </div>
+        <div class="table-heading">
+            Price
+        </div>
+        <div class="table-heading">
+            Discount
+        </div>
+        <div class="table-heading">
+            Tax
+        </div>
+        <div class="table-heading">
+            Total
+        </div>
+    </div>
+    <div class="table-body">
+        {% for item in invoice.items %}
+            <div class="table-row">
+                <p class="col-span-4 lg:col-span-2">
+                    {{ item.quantity }}x {{ item.description }}
+                </p>
+                <div class="invoice-heading">
+                    Price
+                </div>
+                <p>
+                    {{ item.price|currency({'in': invoice.currency}) }}
+                </p>
+                <div class="invoice-heading">
+                    Discount
+                </div>
+                <p>
+                    {{ item.discount|currency({'in': invoice.currency}) }}
+                </p>
+                <div class="invoice-heading">
+                    Tax
+                </div>
+                <p>
+                    {{ item.tax|currency({'in': invoice.currency}) }}
+                </p>
+                <div class="invoice-heading">
+                    Total
+                </div>
+                <p class="font-semibold">
+                    {{ item.total|currency({'in': invoice.currency}) }}
+                </p>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="table-footer">
+        <div class="table-row">
+            <div class="col-span-3 lg:col-span-5 text-right">Subtotal</div>
+            <div class="text-right">{{ invoice.subtotal|currency({'in': invoice.currency}) }}</div>
+        </div>
+        {% for tax in invoice.listSalesTaxes %}
+            <div class="table-row">
+                <div class="col-span-3 lg:col-span-5 text-right">Sales tax ({{ tax.name }})</div>
+                <div class="text-right">{{ tax.total|currency({'in': invoice.currency}) }}</div>
+            </div>
+        {% endfor %}
+        <div class="table-row justify-end">
+            <div class="col-span-2 lg:col-span-5 text-right"><h4>Total</h4></div>
+            <div class="text-right"><h4>{{ invoice.total|currency({'in': invoice.currency}) }}</h4></div>
+        </div>
+    </div>
+</div>

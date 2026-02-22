@@ -1,0 +1,28 @@
+columns:
+    id:
+        label: "initbiz.cumulussubscriptions::lang.order_list.id"
+        searchable: true
+
+    created_at:
+        label: "initbiz.cumulussubscriptions::lang.order_list.created_at"
+        type: date
+
+    cluster_name:
+        label: "initbiz.cumulussubscriptions::lang.order_list.cluster"
+        relation: cluster
+        select: name
+
+    is_paid:
+        label: "initbiz.cumulussubscriptions::lang.order_list.is_paid"
+        searchable: true
+        type: switch
+
+    type:
+        label: "initbiz.cumulussubscriptions::lang.order_list.type"
+        type: partial
+        sortable: false
+
+    price:
+        label: "initbiz.cumulussubscriptions::lang.order_list.price"
+        type: money
+        sortable: false

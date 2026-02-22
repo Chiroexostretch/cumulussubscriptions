@@ -1,0 +1,80 @@
+<?php $subscription = $model->subscription ?>
+
+<?php if ($subscription): ?>
+    <div style="float: right">
+        <a href="<?= Backend::url('/initbiz/cumulussubscriptions/subscriptions/update', ['id' => $subscription->id]) ?>"
+           title="<?= e(trans('initbiz.cumulussubscriptions::lang.subscription_info.edit_title')) ?>"
+            >
+            <i class="icon-pencil"></i>
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <tbody>
+                <tr>
+                    <td>
+                        <?= e(trans('initbiz.cumulussubscriptions::lang.subscription_info.status_label')) ?>
+                    </td>
+                    <td>
+                        <?php if ($subscription->is_active) : ?>
+                            <?= e(trans('initbiz.cumulussubscriptions::lang.subscription_info.status_active')) ?>
+                        <?php else: ?>
+                            <?= e(trans('initbiz.cumulussubscriptions::lang.subscription_info.status_not_active')) ?>
+                        <?php endif ?>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <?= e(trans('initbiz.cumulussubscriptions::lang.subscription_info.current_plan_label')) ?>
+                    </td>
+                    <td>
+                        <?= $subscription->plan->name ?>
+                    </td>
+                </tr>
+                <?php if ($subscription->is_expiring): ?>
+                    <tr>
+                        <td>
+                            <?= e(trans('initbiz.cumulussubscriptions::lang.subscription_info.ends_at_label')) ?>
+                        </td>
+                        <td>
+                            <?= date('Y-m-d', strtotime($subscription->ends_at)) ?>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <?= e(trans('initbiz.cumulussubscriptions::lang.subscription_info.plan_after_expiry_label')) ?>
+                        </td>
+                        <td>
+                            <?= $subscription->plan_after_expiry->name ?>
+                        </td>
+                    </tr>
+                <?php endif ?>
+            </tbody>
+        </table>
+    </div>
+    <?php if ($subscription->comment): ?>
+        <div>
+            <p>
+                <strong>
+                    <?= e(trans('initbiz.cumulussubscriptions::lang.subscription_info.comment_label')) ?>
+                </strong>
+            </p>
+            <p>
+                <?= $subscription->comment ?>
+            </p>
+        </div>
+    <?php endif?>
+
+<?php else: ?>
+    <div style="float: right">
+        <a href="<?= Backend::url('/initbiz/cumulussubscriptions/subscriptions/create') ?>"
+           title="<?= e(trans('initbiz.cumulussubscriptions::lang.subscription_info.add_title')) ?>"
+            >
+            <i class="icon-plus"></i>
+        </a>
+    </div>
+    <div>
+        <?= e(trans('initbiz.cumulussubscriptions::lang.subscription_info.no_subscriptions_message')) ?>
+    </div>
+<?php endif ?>

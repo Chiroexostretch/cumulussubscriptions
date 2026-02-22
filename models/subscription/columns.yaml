@@ -1,0 +1,32 @@
+columns:
+    cluster_name:
+        label: "initbiz.cumulussubscriptions::lang.subscription_list.cluster"
+        relation: cluster
+        select: name
+        searchable: true
+
+    plan_name:
+        label: "initbiz.cumulussubscriptions::lang.subscription_list.plan"
+        relation: plan
+        select: name
+        searchable: true
+
+    created_at:
+        label: "initbiz.cumulussubscriptions::lang.subscription_list.created_at"
+
+    starts_at:
+        label: "initbiz.cumulussubscriptions::lang.subscription_list.starts_at"
+
+    ends_at:
+        label: "initbiz.cumulussubscriptions::lang.subscription_list.ends_at"
+
+    plan_after_expiry_name:
+        label: "initbiz.cumulussubscriptions::lang.subscription_list.plan_after_expiry"
+        relation: plan_after_expiry
+        select: name
+
+    status:
+        label: "initbiz.cumulussubscriptions::lang.subscription_list.status"
+        type: partial
+        searchable: false
+        sortable: false

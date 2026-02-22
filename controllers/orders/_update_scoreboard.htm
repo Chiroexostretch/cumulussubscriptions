@@ -1,0 +1,12 @@
+<div class="scoreboard-item title-value">
+    <h4>Invoice</h4>
+    <p>#<?= $invoice->id ?></p>
+    <p class="description">Created: <?= $invoice->created_at->toFormattedDateString() ?></p>
+</div>
+<?php if ($invoice->status): ?>
+    <div class="scoreboard-item title-value">
+        <h4>Status</h4>
+        <p><?= $invoice->status->name ?></p>
+        <p class="description">Since: <?= $invoice->updated_at->toFormattedDateString() ?></p>
+    </div>
+<?php endif ?>

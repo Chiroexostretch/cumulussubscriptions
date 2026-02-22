@@ -1,0 +1,54 @@
+1.0.1:
+    - 'Initialize plugin.'
+    - 1_0_1_create_subscriptions_table.php
+    - 1_0_1_update_cumuluscore_plans_table.php
+    - 1_0_1_seed_plans_table.php
+    - 1_0_1_seed_subscriptions_table.php
+1.0.2:
+    - 'Cumulus 2.0.0 compatible'
+1.0.3:
+    - 'Fixed small bug'
+1.0.4:
+    - 'Fixed buggy migration'
+1.0.5:
+    - 'Fixed backend form for managing subscriptions'
+1.0.6:
+    - 'Fixed autoassigning clusters'
+1.0.7:
+    - 'Hotfixed foreigns key constraints problems'
+1.1.0:
+    - 'Add orders'
+    - 1_1_0_create_orders_table.php
+2.0.0:
+    - '!!! Subscription repository moved to model'
+2.0.1:
+    - 'Cumulus 3 compatibility'
+2.0.2:
+    - 'Small fix'
+2.0.3:
+    - 'Bug fixes'
+2.0.4:
+    - 'Added first announcer for Cumulus Announcements'
+2.0.5:
+    - 'Added rules in the subscription model'
+2.0.6:
+    - 'Fix the validation rules'
+2.0.7:
+    - 'Fix composer dependencies'
+2.0.8:
+    - 'Fix subscriptions search box'
+3.0.0:
+    - 'Major update, see docs for more info'
+    - 3_0_0_move_cluster_slug_to_cluster_id_in_subscriptions_table.php
+    - 3_0_0_add_missing_foreign_keys_and_indexes.php
+    - 3_0_0_adjust_orders_table.php
+    - 3_0_0_add_cluster_to_responsiv_pay_invoices_table.php
+3.1.0:
+    - Add default currency to clusters table
+    - 3_1_0_add_default_currency_to_clusters_table.php
+3.1.1:
+    - Fix typo in lang file
+3.1.2:
+    - "Update tests for newest RainLab plugins"
+3.2.0:
+    - "New announcers and making use of starts_at in the subscription"
